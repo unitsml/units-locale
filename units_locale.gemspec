@@ -4,6 +4,7 @@ require_relative "lib/units_locale/version"
 
 Gem::Specification.new do |spec|
   spec.name = "units-locale"
+  spec.authors = ["UnitsML contributors"]
   spec.version = UnitsLocale::VERSION
   spec.summary = "Units localization model"
   spec.description = "Localized unit and quantity forms, composition rules, fallback and the provider contract for UnitsML."
