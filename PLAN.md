@@ -31,7 +31,7 @@ Team access mirrors the sibling repos: `admin` and `staff` admin; `developers`, 
 2. **M1 — Conformance corpus.** JSON Schema + a frozen corpus covering fr, ru, en, ar, ja, and zh: widths, plural categories, per/times/power composition, bare labels, and fallback. CI validates the schema and replays the corpus.
 3. **M2 — Ruby model (reference formatter landed).** lutaml-model classes and the formatter (selection by plural category, composition, fallback) over the corpus. First runtime; mirrors unitsdb-ruby/unitsml-ruby conventions.
 4. **M3 — Provider integration (contract + reference provider landed).** Any locale-data provider implements `plural_category`, `locale_chain`, `localized_unit_forms`, and `localized_quantity_forms`. Where a provider uses CLDR, its units bake is re-keyed by unitsdb identity using the 234-row mapping; provenance is recorded. The model does not depend on a specific provider.
-5. **M4 — Additional runtimes (TypeScript landed; Python/Rust next).** TypeScript, Python, and Rust formatters replay the same corpus; generated typed models from the schema.
+5. **M4 — Additional runtimes (TypeScript, Python, Rust landed).** All four runtimes replay the same corpus; generated typed models from the schema.
 6. **M5 — Release and consumption.** Release order: unitsdb data gaps → units-locale schema + Ruby runtime → provider data → plurimath consumption. Pin versions in consumers.
 
 ## Data flow

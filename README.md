@@ -132,4 +132,4 @@ Symbols come from unitsdb directly. Number symbols and rendering are outside thi
 
 ## Runtimes
 
-The Ruby reference lives in `lib/units_locale`; the TypeScript runtime in `ts/` replays the same corpus (`npm test` in `ts/`). Both select forms, walk the locale chain and compose quotients; the provider contract (`UnitsLocale::Provider`) supplies data only.
+The Ruby reference lives in `lib/units_locale`; the TypeScript runtime in `ts/` (`npm test`), the Python runtime in `python/` (`PYTHONPATH=src python3 -m pytest tests`), and the Rust runtime in `rust/` (`cargo test`) replay the same corpus. All four select forms, walk the locale chain and compose quotients; the provider contract (`UnitsLocale::Provider`) supplies data only. CI runs each runtime against `conformance/index.json` so a corpus change is verified in every language.
