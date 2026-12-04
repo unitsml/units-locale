@@ -321,6 +321,28 @@ vectors["missing"] << { "operation" => "quantity_name", "quantity" => "q:length"
 
 # --- write -----------------------------------------------------------------
 
+# Canonical JSON: fixed key order (insertion), compact empty collections,
+# two-space indentation. Independent of the Ruby JSON version so the
+# regeneration gate is byte-identical everywhere.
+def canonical_json(value, level = 0)
+  case value
+  when Hash
+    return "{}" if value.empty?
+
+    "{\n" + value.map do |key, item|
+      "#{' ' * (level + 2)}#{JSON.generate(key)}: #{canonical_json(item, level + 2)}"
+    end.join(",\n") + "\n#{' ' * level}}"
+  when Array
+    return "[]" if value.empty?
+
+    "[\n" + value.map do |item|
+      "#{' ' * (level + 2)}#{canonical_json(item, level + 2)}"
+    end.join(",\n") + "\n#{' ' * level}]"
+  else
+    JSON.generate(value)
+  end
+end
+
 corpus = {
   "schema_version" => SCHEMA_VERSION,
   "corpus_version" => CORPUS_VERSION,
@@ -331,7 +353,7 @@ corpus = {
   "vectors" => vectors
 }
 
-json = JSON.pretty_generate(corpus) + "\n"
+json = canonical_json(corpus) + "\n"
 File.write(File.expand_path("../conformance/index.json", __dir__), json)
 
 manifest = {
@@ -349,7 +371,7 @@ manifest = {
   }
 }
 File.write(File.expand_path("../conformance/manifest.json", __dir__),
-           JSON.pretty_generate(manifest) + "\n")
+           canonical_json(manifest) + "\n")
 
 puts "generated #{forms.size} forms, #{quantity_forms.size} quantity forms, " \
      "#{vectors.values.sum(&:size)} vectors (sha256 #{manifest['sha256'][0, 12]})"
