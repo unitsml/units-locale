@@ -1,0 +1,82 @@
+{
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "$id": "https://unitsml.org/schemas/units-locale.schema.json",
+  "title": "Units localization model",
+  "type": "object",
+  "required": ["schema_version", "corpus_version", "forms", "composition", "locale_chain"],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "corpus_version": { "type": "string" },
+    "forms": { "type": "array", "items": { "$ref": "#/definitions/localizedUnitForm" } },
+    "composition": { "type": "array", "items": { "$ref": "#/definitions/compositionRules" } },
+    "locale_chain": {
+      "type": "object",
+      "additionalProperties": { "type": "array", "items": { "type": "string" } }
+    }
+  },
+  "definitions": {
+    "identity": {
+      "type": "object",
+      "required": ["unit"],
+      "properties": {
+        "unit": { "type": "string", "pattern": "^u:" },
+        "prefix": { "type": ["string", "null"], "pattern": "^p:" },
+        "power": { "type": ["number", "string"] }
+      }
+    },
+    "localizedUnitForm": {
+      "type": "object",
+      "required": ["identity", "locale", "width", "status", "source"],
+      "properties": {
+        "identity": { "$ref": "#/definitions/identity" },
+        "locale": { "type": "string" },
+        "width": { "enum": ["long", "short", "narrow"] },
+        "features": {
+          "type": "object",
+          "properties": {
+            "plural_category": { "enum": ["zero", "one", "two", "few", "many", "other"] },
+            "case": { "type": ["string", "null"] },
+            "gender": { "type": ["string", "null"] },
+            "definiteness": { "type": ["string", "null"] }
+          }
+        },
+        "value": { "type": ["string", "null"] },
+        "display_name": { "type": ["string", "null"] },
+        "status": { "enum": ["verified", "imported", "draft", "missing"] },
+        "source": {
+          "type": "object",
+          "required": ["corpus"],
+          "properties": {
+            "corpus": { "type": "string" },
+            "release": { "type": "string" },
+            "id": { "type": "string" },
+            "pattern": { "type": "string" },
+            "lang": { "type": "string" }
+          }
+        }
+      },
+      "anyOf": [{ "required": ["value"] }, { "required": ["display_name"] }]
+    },
+    "compositionRules": {
+      "type": "object",
+      "required": ["locale", "product", "quotient", "power"],
+      "properties": {
+        "locale": { "type": "string" },
+        "product": {
+          "type": "object",
+          "required": ["separator"],
+          "properties": { "separator": { "type": ["string", "null"] } }
+        },
+        "quotient": {
+          "type": "object",
+          "required": ["pattern", "order"],
+          "properties": {
+            "pattern": { "type": "string" },
+            "order": { "enum": ["numerator_first", "denominator_first"] }
+          }
+        },
+        "power": { "type": "object", "patternProperties": { "^[0-9n]+$": { "type": "string" } } }
+      }
+    }
+  }
+}
