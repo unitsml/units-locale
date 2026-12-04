@@ -4,12 +4,14 @@
 
 | Layer | Owner | Responsibility |
 |---|---|---|
-| unitsdb | unitsml/unitsdb | unit/prefix/quantity/dimension identity; symbols; canonical en/fr names; conversion; data gaps (tracked in unitsdb#147) |
+| unitsdb | unitsml/unitsdb | unit/prefix/quantity/dimension identity; symbols; lexical names (en/fr; prefixes/currencies/dimensions/scales/systems en-only); conversion; data gaps (tracked in unitsdb#147) |
 | units-locale | this repo | localized form schema; composition rules; fallback policy; provenance/status; conformance corpus; runtime formatters |
-| rhoella | rhoella/rhoella + rhoella-cldr | locale mechanics (plural categories, locale chain) and the CLDR-derived localized forms supplied through the provider contract |
-| plurimath | plurimath/plurimath | number rendering and substitution into the localized pattern |
+| Provider implementations (any locale-data source) | implementation-defined | supply localized forms, plural categories, and the locale chain through the provider contract |
+| Consumers (plurimath, l10n engines) | implementation-defined | use the model; plurimath owns number rendering and substitution |
 
 CLDR is an absorbed translation corpus, never the identity or the model.
+
+UnitsDB already carries lexical names (`value` + `lang`): units en 519 entries / fr 44, quantities en 227 / fr 78; prefixes, currencies, dimensions, scales, and unit systems are en-only. The model reuses them rather than duplicating: a bare display label in a UnitsDB-curated language reuses the UnitsDB name; numeric plural/case patterns come from the provider. UnitsDB needs a primary/preferred-name flag, BCP 47 tags (its schema allows only `xx`/`xx-YY`), and broader language coverage — tracked as a follow-up to unitsdb#147.
 
 Team access mirrors the sibling repos: `admin` and `staff` admin; `developers`, `editors`, and `ci` push.
 
@@ -28,20 +30,20 @@ Team access mirrors the sibling repos: `admin` and `staff` admin; `developers`, 
 1. **M0 — Boundary and schema (this PR).** Finalize `LocalizedUnitForm`, `LocalizedQuantityForm`, `CompositionRules`, the provider contract, and the open decisions (case/gender representation, bare display names, symbol variants).
 2. **M1 — Conformance corpus.** JSON Schema + a frozen corpus covering fr, ru, en, ar, ja, and zh: widths, plural categories, per/times/power composition, bare labels, and fallback. CI validates the schema and replays the corpus.
 3. **M2 — Ruby model.** lutaml-model classes and the formatter (selection by plural category, composition, fallback) over the corpus. First runtime; mirrors unitsdb-ruby/unitsml-ruby conventions.
-4. **M3 — Provider integration.** rhoella implements `plural_category`, `locale_chain`, `localized_unit_forms`, and `localized_quantity_forms`. The CLDR units bake (currently unreleased in rhoella-cldr) is re-keyed by unitsdb identity using the 234-row mapping; provenance is recorded.
+4. **M3 — Provider integration.** Any locale-data provider implements `plural_category`, `locale_chain`, `localized_unit_forms`, and `localized_quantity_forms`. Where a provider uses CLDR, its units bake is re-keyed by unitsdb identity using the 234-row mapping; provenance is recorded. The model does not depend on a specific provider.
 5. **M4 — Additional runtimes.** TypeScript, Python, and Rust formatters replay the same corpus; generated typed models from the schema.
 6. **M5 — Release and consumption.** Release order: unitsdb data gaps → units-locale schema + Ruby runtime → provider data → plurimath consumption. Pin versions in consumers.
 
 ## Data flow
 
 ```
-unitsdb identities/symbols/names ──┐
-CLDR localized forms (rhoella) ────┼─> units-locale model ──> plural category (rhoella)
-plurimath rendered number ─────────┘                        └─> localized string / pattern
+unitsdb identity/symbols/lexical names ──┐
+provider forms + plural categories ──────┼─> units-locale model ──> localized string / pattern
+plurimath rendered number ───────────────┘
 ```
 
-- unitsdb is never asked to store 96-locale strings; it owns identity and gaps.
-- Many unitsdb units have no CLDR translation; their strategy is symbol-only or en/fr from unitsdb, recorded in the coverage report.
+- unitsdb is never asked to store 96-locale strings; it owns identity, lexical names, and gaps.
+- Many unitsdb units have no source translation; their strategy is symbol-only or en/fr from unitsdb, recorded in the coverage report.
 - Every form carries provenance and status; ambiguity is an explicit decision, never a silent choice.
 
 ## First issues
@@ -49,7 +51,7 @@ plurimath rendered number ─────────┘                        
 1. Finalize the schema and publish the JSON Schema.
 2. Seed the conformance corpus and the runner.
 3. Ruby formatter over the corpus.
-4. Provider contract adapter for rhoella.
+4. Provider contract adapter (implementation-defined; the provider and consumer agree).
 5. CLDR→unitsdb identity mapping and audit (234 rows; 35 gaps, 16 reviews, 15 model decisions).
 6. Gap intake from unitsdb#147 (Japanese units, stone, week/fortnight/century, karat/percent family, Beaufort, astrophysical, cooking).
 
