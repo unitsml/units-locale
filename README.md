@@ -125,3 +125,7 @@ Symbols come from unitsdb directly. Number symbols and rendering are outside thi
 - Source-specific APIs (for example, CLDR-id-keyed lookups) are implementation details of a provider, not the model.
 - A provider may keep its source pipeline internally; the model consumes the provider's output through the contract.
 - plurimath#664 is corrected to point at this model.
+
+## Reference implementation
+
+`lib/units_locale` is the first runtime: `Corpus` loads the frozen conformance data, `Formatter` selects forms, walks the locale chain and composes quotients, and `Identity`/`Expression` carry the UnitsDB/UnitsML identities. The corpus lives in `conformance/`, the schema in `schema/`, and `bundle exec rspec` validates the corpus against the schema and replays the form, composition and fallback vectors.

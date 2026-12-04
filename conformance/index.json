@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "corpus_version": "2026.12",
+  "forms": [
+    { "identity": { "unit": "u:meter", "prefix": "p:kilo", "power": 1 }, "locale": "fr", "width": "long", "features": { "plural_category": "one" }, "value": "{0} kilomètre", "display_name": "kilomètres", "status": "verified", "source": { "corpus": "cldr", "release": "49.0.0", "id": "length-kilometer", "pattern": "unitPattern-count-one" } },
+    { "identity": { "unit": "u:meter", "prefix": "p:kilo", "power": 1 }, "locale": "fr", "width": "long", "features": { "plural_category": "other" }, "value": "{0} kilomètres", "status": "verified", "source": { "corpus": "cldr", "release": "49.0.0", "id": "length-kilometer", "pattern": "unitPattern-count-other" } },
+    { "identity": { "unit": "u:meter", "prefix": "p:kilo", "power": 1 }, "locale": "ru", "width": "long", "features": { "plural_category": "one" }, "value": "{0} километр", "display_name": "километры", "status": "verified", "source": { "corpus": "cldr", "release": "49.0.0", "id": "length-kilometer", "pattern": "unitPattern-count-one" } },
+    { "identity": { "unit": "u:meter", "prefix": "p:kilo", "power": 1 }, "locale": "ru", "width": "long", "features": { "plural_category": "few" }, "value": "{0} километра", "status": "verified", "source": { "corpus": "cldr", "release": "49.0.0", "id": "length-kilometer", "pattern": "unitPattern-count-few" } },
+    { "identity": { "unit": "u:meter", "prefix": "p:kilo", "power": 1 }, "locale": "ru", "width": "long", "features": { "plural_category": "many" }, "value": "{0} километров", "status": "verified", "source": { "corpus": "cldr", "release": "49.0.0", "id": "length-kilometer", "pattern": "unitPattern-count-many" } },
+    { "identity": { "unit": "u:meter", "prefix": "p:kilo", "power": 1 }, "locale": "ru", "width": "long", "features": { "plural_category": "other" }, "value": "{0} километра", "status": "verified", "source": { "corpus": "cldr", "release": "49.0.0", "id": "length-kilometer", "pattern": "unitPattern-count-other" } },
+    { "identity": { "unit": "u:meter", "prefix": "p:kilo", "power": 1 }, "locale": "en", "width": "long", "features": { "plural_category": "other" }, "value": "{0} kilometers", "display_name": "kilometers", "status": "verified", "source": { "corpus": "cldr", "release": "49.0.0", "id": "length-kilometer", "pattern": "unitPattern-count-other" } },
+    { "identity": { "unit": "u:hour", "prefix": null, "power": 1 }, "locale": "en", "width": "long", "features": { "plural_category": "other" }, "value": "{0} hours", "display_name": "hour", "status": "verified", "source": { "corpus": "cldr", "release": "49.0.0", "id": "duration-hour", "pattern": "unitPattern-count-other" } },
+    { "identity": { "unit": "u:hour", "prefix": null, "power": 1 }, "locale": "fr", "width": "long", "features": { "plural_category": "other" }, "value": "{0} heures", "display_name": "heure", "status": "verified", "source": { "corpus": "cldr", "release": "49.0.0", "id": "duration-hour", "pattern": "unitPattern-count-other" } }
+  ],
+  "composition": [
+    { "locale": "en", "product": { "separator": " " }, "quotient": { "pattern": "{0} per {1}", "order": "numerator_first" }, "power": { "2": "square {0}", "3": "cubic {0}", "n": "{0}^{1}" } },
+    { "locale": "fr", "product": { "separator": " " }, "quotient": { "pattern": "{0} par {1}", "order": "numerator_first" }, "power": { "2": "{0} au carré", "3": "{0} au cube", "n": "{0}^{1}" } }
+  ],
+  "locale_chain": { "fr-CA": ["fr"], "fr": [], "ru": [], "en": [] }
+}

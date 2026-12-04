@@ -27,7 +27,7 @@ Team access mirrors the sibling repos: `admin` and `staff` admin; `developers`, 
 
 ## Milestones
 
-1. **M0 — Boundary and schema (this PR).** Finalize `LocalizedUnitForm`, `LocalizedQuantityForm`, `CompositionRules`, the provider contract, and the open decisions (case/gender representation, bare display names, symbol variants).
+1. **M0 — Boundary and schema (schema and reference formatter landed).** Finalize `LocalizedUnitForm`, `LocalizedQuantityForm`, `CompositionRules`, the provider contract, and the open decisions (case/gender representation, bare display names, symbol variants).
 2. **M1 — Conformance corpus.** JSON Schema + a frozen corpus covering fr, ru, en, ar, ja, and zh: widths, plural categories, per/times/power composition, bare labels, and fallback. CI validates the schema and replays the corpus.
 3. **M2 — Ruby model.** lutaml-model classes and the formatter (selection by plural category, composition, fallback) over the corpus. First runtime; mirrors unitsdb-ruby/unitsml-ruby conventions.
 4. **M3 — Provider integration.** Any locale-data provider implements `plural_category`, `locale_chain`, `localized_unit_forms`, and `localized_quantity_forms`. Where a provider uses CLDR, its units bake is re-keyed by unitsdb identity using the 234-row mapping; provenance is recorded. The model does not depend on a specific provider.
