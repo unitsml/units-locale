@@ -15,7 +15,16 @@ RSpec.describe UnitsLocale::Provider do
 
   it "supplies the forms for an identity, locale and width" do
     forms = provider.localized_unit_forms(kilometer, "fr")
-    expect(forms.map(&:value)).to include("{0} kilomètre", "{0} kilomètres")
+    expect(forms.map(&:value).compact).to include("{0} kilomètre", "{0} kilomètres")
+  end
+
+  it "supplies the quantity forms for a quantity and locale" do
+    forms = provider.localized_quantity_forms("q:length", "fr")
+    expect(forms.map(&:display_name)).to eq(["longueur"])
+  end
+
+  it "returns no quantity forms for an unknown quantity" do
+    expect(provider.localized_quantity_forms("q:luminosity", "en")).to be_empty
   end
 
   it "delegates plural categories to the host source" do

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.1.0",
+  "corpus_version": "2026.12.1",
+  "sha256": "55b7ff050ff05c945689b076bb8e6de358c836553e20d988c4e660a725e8fed6",
+  "sources": {
+    "cldr": {
+      "package": "rhoella-cldr",
+      "release": "49.0.0",
+      "license": "Unicode-3.0"
+    },
+    "unitsdb": {
+      "package": "unitsdb",
+      "schema_version": "2.2.0"
+    }
+  },
+  "counts": {
+    "forms": 1949,
+    "quantity_forms": 10,
+    "vectors": {
+      "format": 816,
+      "display_name": 1139,
+      "quantity_name": 11,
+      "composition": 4,
+      "fallback": 3,
+      "missing": 3
+    }
+  }
+}

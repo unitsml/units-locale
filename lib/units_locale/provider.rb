@@ -29,8 +29,10 @@ module UnitsLocale
       end
     end
 
-    def localized_quantity_forms(_quantity, _locale)
-      []
+    def localized_quantity_forms(quantity, locale)
+      @corpus.quantity_forms.select do |form|
+        form.quantity == quantity && form.locale == locale
+      end
     end
   end
 end

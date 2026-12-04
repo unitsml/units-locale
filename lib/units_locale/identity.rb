@@ -9,7 +9,7 @@ module UnitsLocale
     def initialize(unit:, prefix: nil, power: 1)
       @unit = unit
       @prefix = prefix
-      @power = power
+      @power = normalize_power(power)
     end
 
     def self.from_h(hash)
@@ -36,6 +36,14 @@ module UnitsLocale
     def to_s
       key
     end
+
+    private
+
+    def normalize_power(power)
+      return 1 if power.nil?
+
+      power.to_s.match?(/\A\d+\z/) ? power.to_i : power
+    end
   end
 
   # A quotient of products of identities.
@@ -45,6 +53,13 @@ module UnitsLocale
     def initialize(numerator:, denominator: [])
       @numerator = numerator
       @denominator = denominator
+    end
+
+    def self.from_h(hash)
+      new(
+        numerator: Array(hash["numerator"]).map { |term| Identity.from_h(term) },
+        denominator: Array(hash["denominator"]).map { |term| Identity.from_h(term) }
+      )
     end
 
     def key

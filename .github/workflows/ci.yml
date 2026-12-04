@@ -15,6 +15,16 @@ jobs:
           ruby-version: "3.3"
       - run: bundle install --jobs 4 --retry 3
       - run: bundle exec rspec
+      # The corpus is generated, never hand-edited: re-run the generator
+      # against the pinned CLDR bake and UnitsDB data and require no diff.
+      - name: Regenerate the conformance corpus from the pinned sources
+        run: |
+          git clone --quiet https://github.com/rhoella/rhoella-cldr.git ../rhoella-cldr
+          git -C ../rhoella-cldr checkout --quiet 35657dd969d721ac68c0ea08d6861c2dc1af61ae
+          git clone --quiet https://github.com/unitsml/unitsdb.git ../unitsdb
+          git -C ../unitsdb checkout --quiet 80637aad18d8b3c0981af96ec2b2da3ba66b6935
+          CLDR_DIR=../rhoella-cldr/data/units UNITSDB_DIR=../unitsdb ruby tools/gen_corpus.rb
+          git diff --exit-code conformance
       - run: ruby tools/coverage.rb
       - run: git diff --exit-code reports/coverage.md
 
@@ -47,9 +57,6 @@ jobs:
 
   rust:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: rust
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
