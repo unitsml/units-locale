@@ -1,6 +1,6 @@
-acceleration-g-force	acceleration	g-force	decision		
+acceleration-g-force	acceleration	g-force	alias	u:g_force	
 acceleration-meter-per-square-second	acceleration	meters per second squared	expression	meter / (second)^2	direct/composed
-angle-revolution	angle	revolutions	gap		
+angle-revolution	angle	revolutions	alias	u:revolution	
 angle-radian	angle	radians	expression	radian	direct/composed
 angle-degree	angle	degrees	alias	u:arc_degree	
 angle-arc-minute	angle	arcminutes	alias	u:arc_minute	
@@ -10,20 +10,20 @@ area-hectare	area	hectares	expression	hectare	direct/composed
 area-square-meter	area	square meters	expression	square_meter	direct/composed
 area-square-centimeter	area	square centimeters	expression	(centi+meter)^2	prefix/power
 area-square-mile	area	square miles	expression	square_mile	direct/composed
-area-acre	area	acres	review	us_acre (survey) vs international acre	
+area-acre	area	acres	alias	u:acre	
 area-square-yard	area	square yards	expression	square_yard	direct/composed
 area-square-foot	area	square feet	expression	square_foot	direct/composed
 area-square-inch	area	square inches	expression	square_inch	direct/composed
-area-dunam	area	dunams	gap		
-concentr-karat	concentr	karats	decision		
+area-dunam	area	dunams	alias	u:dunam	
+concentr-karat	concentr	karats	alias	u:karat	
 concentr-milligram-ofglucose-per-deciliter	concentr	milligrams per deciliter	not-unit		
 concentr-millimole-per-liter	concentr	millimoles per liter	expression	milli+mole / liter	prefix/power
 concentr-item	concentr	items	not-unit		
 concentr-part	concentr	parts	not-unit		
 concentr-part-per-1e6	concentr	parts per million	alias	u:parts_per_million	
-concentr-percent	concentr	percent	decision		
-concentr-permille	concentr	permille	decision		
-concentr-permyriad	concentr	permyriad	decision		
+concentr-percent	concentr	percent	alias	u:percent	
+concentr-permille	concentr	permille	alias	u:permille	
+concentr-permyriad	concentr	permyriad	alias	u:permyriad	
 concentr-mole	concentr	moles	expression	mole	direct/composed
 concentr-ofglucose	concentr	of glucose	not-unit		
 consumption-liter-per-kilometer	consumption	liters per kilometer	expression	u:liter / (p:kilo+u:meter)	composite
@@ -41,12 +41,12 @@ digital-kilobyte	digital	kilobytes	expression	kilo+byte	prefix/power
 digital-kilobit	digital	kilobits	expression	kilo+bit	prefix/power
 digital-byte	digital	bytes	expression	byte	direct/composed
 digital-bit	digital	bits	expression	bit	direct/composed
-duration-century	duration	centuries	gap		
+duration-century	duration	centuries	alias	u:century	
 duration-decade	duration	decades	expression	decade	direct/composed
-duration-year	duration	years	review	year_365/tropical/sidereal	
-duration-quarter	duration	quarters	decision		
-duration-month	duration	months	decision		
-duration-week	duration	weeks	gap		
+duration-year	duration	years	alias	u:julian_year	
+duration-quarter	duration	quarters	decision		calendar quarter, variable length
+duration-month	duration	months	decision		calendar month, variable length
+duration-week	duration	weeks	alias	u:week	
 duration-day	duration	days	expression	day	direct/composed
 duration-hour	duration	hours	expression	hour	direct/composed
 duration-minute	duration	minutes	expression	minute	direct/composed
@@ -58,14 +58,14 @@ electric-ampere	electric	amperes	expression	ampere	direct/composed
 electric-milliampere	electric	milliamperes	expression	milli+ampere	prefix/power
 electric-ohm	electric	ohms	expression	ohm	direct/composed
 electric-volt	electric	volts	expression	volt	direct/composed
-energy-kilocalorie	energy	kilocalories	review	thermo_kg_calorie vs table_kg_calorie	
-energy-calorie	energy	calories	review	thermo_calorie vs table_calorie	
-energy-foodcalorie	energy	Calories	review	kcal: thermo_kg_calorie vs table_kg_calorie	
+energy-kilocalorie	energy	kilocalories	alias	u:thermo_kg_calorie	
+energy-calorie	energy	calories	alias	u:thermo_calorie	
+energy-foodcalorie	energy	Calories	alias	u:thermo_kg_calorie	
 energy-kilojoule	energy	kilojoules	expression	kilo+joule	prefix/power
 energy-joule	energy	joules	expression	joule	direct/composed
 energy-kilowatt-hour	energy	kilowatt-hours	expression	kilowatt_hour	direct/composed
 energy-electronvolt	energy	electronvolts	alias	u:electronvolt	
-energy-british-thermal-unit	energy	British thermal units	review	thermo_btu/table_btu/mean/39F/59F/60F	
+energy-british-thermal-unit	energy	British thermal units	alias	u:thermo_btu	
 energy-therm-us	energy	US therms	alias	u:us_therm	
 force-pound-force	force	pounds of force	alias	u:pound_force	
 force-poundal	force	poundal	alias	u:poundal	
@@ -76,7 +76,7 @@ frequency-gigahertz	frequency	gigahertz	expression	giga+hertz	prefix/power
 frequency-megahertz	frequency	megahertz	expression	mega+hertz	prefix/power
 frequency-kilohertz	frequency	kilohertz	expression	kilo+hertz	prefix/power
 frequency-hertz	frequency	hertz	expression	hertz	direct/composed
-graphics-em	graphics	typographic ems	gap		
+graphics-em	graphics	typographic ems	alias	u:em	
 graphics-pixel	graphics	pixels	not-unit		
 graphics-megapixel	graphics	megapixels	not-unit		
 graphics-pixel-per-centimeter	graphics	pixels per centimeter	not-unit		
@@ -84,7 +84,7 @@ graphics-pixel-per-inch	graphics	pixels per inch	not-unit
 graphics-dot-per-centimeter	graphics	dots per centimeter	not-unit		
 graphics-dot-per-inch	graphics	dots per inch	not-unit		
 graphics-dot	graphics	dots	not-unit		
-length-earth-radius	length	earth radius	decision		
+length-earth-radius	length	earth radius	alias	u:earth_radius	
 length-kilometer	length	kilometers	expression	kilo+meter	prefix/power
 length-meter	length	meters	expression	meter	direct/composed
 length-decimeter	length	decimeters	expression	deci+meter	prefix/power
@@ -99,43 +99,43 @@ length-foot	length	feet	expression	foot	direct/composed
 length-inch	length	inches	expression	inch	direct/composed
 length-milliinch	length	mils	expression	milli+inch	prefix/power
 length-parsec	length	parsecs	expression	parsec	direct/composed
-length-light-year	length	light years	review	light_year; year definition	
+length-light-year	length	light years	alias	u:light_year	
 length-astronomical-unit	length	astronomical units	alias	u:astronomical_unit	
 length-furlong	length	furlongs	alias	u:us_survey_furlong	
 length-fathom	length	fathoms	alias	u:us_survey_fathom	
 length-nautical-mile	length	nautical miles	alias	u:nautical_mile	
-length-mile-scandinavian	length	miles-scandinavian	gap		
-length-point	length	points	review	computer_point vs printers_point	
-length-solar-radius	length	solar radii	decision		
+length-mile-scandinavian	length	miles-scandinavian	alias	u:scandinavian_mile	
+length-point	length	points	alias	u:computer_point	
+length-solar-radius	length	solar radii	alias	u:solar_radius	
 light-lux	light	lux	expression	lux	direct/composed
 light-candela	light	candela	expression	candela	direct/composed
 light-lumen	light	lumen	expression	lumen	direct/composed
-light-solar-luminosity	light	solar luminosities	decision		
+light-solar-luminosity	light	solar luminosities	alias	u:solar_luminosity	
 mass-tonne	mass	metric tons	alias	u:metric_ton	
 mass-kilogram	mass	kilograms	expression	kilogram	direct/composed
 mass-gram	mass	grams	expression	gram	direct/composed
 mass-milligram	mass	milligrams	expression	milli+gram	prefix/power
 mass-microgram	mass	micrograms	expression	micro+gram	prefix/power
-mass-ton	mass	tons	review	short_ton proposed; aliases collide	
-mass-stone	mass	stones	gap		
+mass-ton	mass	tons	alias	u:short_ton	
+mass-stone	mass	stones	alias	u:stone	
 mass-pound	mass	pounds	alias	u:av_pound	
 mass-ounce	mass	ounces	alias	u:av_ounce	
 mass-ounce-troy	mass	troy ounces	alias	u:troy_ounce	
 mass-carat	mass	carats	expression	carat	direct/composed
 mass-dalton	mass	daltons	expression	dalton	direct/composed
-mass-earth-mass	mass	Earth masses	decision		
-mass-solar-mass	mass	solar masses	decision		
+mass-earth-mass	mass	Earth masses	alias	u:earth_mass	
+mass-solar-mass	mass	solar masses	alias	u:solar_mass	
 mass-grain	mass	grains	expression	grain	direct/composed
 power-gigawatt	power	gigawatts	expression	giga+watt	prefix/power
 power-megawatt	power	megawatts	expression	mega+watt	prefix/power
 power-kilowatt	power	kilowatts	expression	kilo+watt	prefix/power
 power-watt	power	watts	expression	watt	direct/composed
 power-milliwatt	power	milliwatts	expression	milli+watt	prefix/power
-power-horsepower	power	horsepower	review	horsepower(mechanical) vs metric/electric/boiler/water/uk	
+power-horsepower	power	horsepower	alias	u:horsepower	
 pressure-millimeter-ofhg	pressure	millimeters of mercury	alias	u:mm_Hg	
 pressure-ofhg	pressure	of mercury	not-unit		
 pressure-pound-force-per-square-inch	pressure	pounds-force per square inch	alias	u:pound_force_per_square_inch	
-pressure-inch-ofhg	pressure	inches of mercury	review	in_Hg vs 32F_in_Hg vs 60F_in_Hg	
+pressure-inch-ofhg	pressure	inches of mercury	alias	u:in_Hg	
 pressure-bar	pressure	bars	expression	bar	direct/composed
 pressure-millibar	pressure	millibars	expression	millibar	direct/composed
 pressure-atmosphere	pressure	atmospheres	alias	u:standard_atmosphere	
@@ -147,7 +147,7 @@ speed-kilometer-per-hour	speed	kilometers per hour	expression	kilo+meter / hour	
 speed-meter-per-second	speed	meters per second	expression	meter / second	direct/composed
 speed-mile-per-hour	speed	miles per hour	expression	mile / hour	direct/composed
 speed-knot	speed	knots	alias	u:knot	
-speed-beaufort	speed	Beaufort	decision		
+speed-beaufort	speed	Beaufort	decision		ordinal scale, not a ratio unit
 temperature-generic	temperature	degrees temperature	not-unit		
 temperature-celsius	temperature	degrees Celsius	alias	u:degree_Celsius	
 temperature-fahrenheit	temperature	degrees Fahrenheit	alias	u:degree_Fahrenheit	
@@ -167,29 +167,29 @@ volume-liter	volume	liters	expression	liter	direct/composed
 volume-deciliter	volume	deciliters	expression	deci+liter	prefix/power
 volume-centiliter	volume	centiliters	expression	centi+liter	prefix/power
 volume-milliliter	volume	milliliters	expression	milliliter	direct/composed
-volume-pint-metric	volume	metric pints	gap		
-volume-cup-metric	volume	metric cups	gap		
-volume-fluid-ounce-metric	volume	metric fluid ounces	gap		
+volume-pint-metric	volume	metric pints	alias	u:metric_pint	
+volume-cup-metric	volume	metric cups	alias	u:metric_cup	
+volume-fluid-ounce-metric	volume	metric fluid ounces	alias	u:metric_fluid_ounce	
 volume-acre-foot	volume	acre-feet	expression	acre / foot	direct/composed
 volume-bushel	volume	bushels	expression	bushel	direct/composed
-volume-gallon	volume	gallons	review	US vs imperial	
+volume-gallon	volume	gallons	alias	u:us_gallon	
 volume-gallon-imperial	volume	Imp. gallons	alias	u:imperial_gallon	
-volume-quart	volume	quarts	review	US liquid/dry vs imperial	
-volume-pint	volume	pints	review	US liquid/dry vs imperial vs metric	
+volume-quart	volume	quarts	alias	u:us_quart	
+volume-pint	volume	pints	alias	u:us_pint	
 volume-pint-imperial	volume	pints Imperial	alias	u:imperial_pint	
-volume-cup	volume	cups	review	US vs FDA vs imperial vs metric	
-volume-cup-imperial	volume	cups Imperial	gap		
-volume-fluid-ounce	volume	fluid ounces	review	US vs FDA vs imperial	
+volume-cup	volume	cups	alias	u:us_cup	
+volume-cup-imperial	volume	cups Imperial	alias	u:imperial_cup	
+volume-fluid-ounce	volume	fluid ounces	alias	u:us_fluid_ounce	
 volume-fluid-ounce-imperial	volume	Imp. fluid ounces	alias	u:imperial_ounce	
 volume-tablespoon	volume	tablespoons	expression	tablespoon	direct/composed
 volume-teaspoon	volume	teaspoons	expression	teaspoon	direct/composed
 volume-barrel	volume	barrels	expression	barrel	direct/composed
-volume-dessert-spoon	volume	dessert spoons	gap		
-volume-dessert-spoon-imperial	volume	Imp. dessert spoons	gap		
-volume-drop	volume	drops	gap		
+volume-dessert-spoon	volume	dessert spoons	alias	u:dessert_spoon	
+volume-dessert-spoon-imperial	volume	Imp. dessert spoons	alias	u:dessert_spoon_imperial	
+volume-drop	volume	drops	alias	u:drop	
 volume-dram	volume	drams	expression	dram	direct/composed
-volume-jigger	volume	jiggers	gap		
-volume-pinch	volume	pinches	gap		
+volume-jigger	volume	jiggers	alias	u:jigger	
+volume-pinch	volume	pinches	alias	u:pinch	
 volume-quart-imperial	volume	Imp. quarts	alias	u:imperial_quart	
 angle-steradian	angle	steradians	expression	steradian	direct/composed
 concentr-katal	concentr	katals	expression	katal	direct/composed
@@ -208,27 +208,27 @@ length-chain	length	chains	expression	chain	direct/composed
 magnetic-tesla	magnetic	teslas	expression	tesla	direct/composed
 magnetic-weber	magnetic	webers	expression	weber	direct/composed
 temperature-rankine	temperature	rankines	alias	u:degree_Rankine	
-duration-fortnight	duration	fortnights	gap		
+duration-fortnight	duration	fortnights	alias	u:fortnight	
 mass-slug	mass	slugs	expression	slug	direct/composed
 pressure-gasoline-energy-density	pressure	of gasoline equivalent	not-unit		
-length-rin	length	rin [JP]	gap		
-length-sun	length	sun [JP]	gap		
-length-shaku-length	length	shaku [JP]	gap		
-length-shaku-cloth	length	shaku [cloth, JP]	gap		
-length-ken	length	ken [JP]	gap		
-length-jo-jp	length	jo [JP]	gap		
-length-ri-jp	length	ri [JP]	gap		
-area-bu-jp	area	bu [JP]	gap		
-area-se-jp	area	se [JP]	gap		
-area-cho	area	cho [JP]	gap		
-volume-kosaji	volume	kosaji [JP]	gap		
-volume-osaji	volume	osaji [JP]	gap		
-volume-cup-jp	volume	cup [JP]	gap		
-volume-shaku	volume	shaku [volume, JP]	gap		
-volume-sai	volume	sai [JP]	gap		
-volume-to-jp	volume	to [JP]	gap		
-volume-koku	volume	koku [JP]	gap		
-speed-light-speed	speed	light	decision		
-mass-fun	mass	fun [JP]	gap		
-concentr-part-per-1e9	concentr	parts per billion	decision		
+length-rin	length	rin [JP]	alias	u:rin	
+length-sun	length	sun [JP]	alias	u:sun	
+length-shaku-length	length	shaku [JP]	alias	u:shaku	
+length-shaku-cloth	length	shaku [cloth, JP]	alias	u:shaku_cloth	
+length-ken	length	ken [JP]	alias	u:ken	
+length-jo-jp	length	jo [JP]	alias	u:jo	
+length-ri-jp	length	ri [JP]	alias	u:ri	
+area-bu-jp	area	bu [JP]	alias	u:bu	
+area-se-jp	area	se [JP]	alias	u:se	
+area-cho	area	cho [JP]	alias	u:cho	
+volume-kosaji	volume	kosaji [JP]	alias	u:kosaji	
+volume-osaji	volume	osaji [JP]	alias	u:osaji	
+volume-cup-jp	volume	cup [JP]	alias	u:cup_jp	
+volume-shaku	volume	shaku [volume, JP]	alias	u:shaku_volume	
+volume-sai	volume	sai [JP]	alias	u:sai	
+volume-to-jp	volume	to [JP]	alias	u:to	
+volume-koku	volume	koku [JP]	alias	u:koku	
+speed-light-speed	speed	light	alias	u:speed_of_light	
+mass-fun	mass	fun [JP]	alias	u:fun	
+concentr-part-per-1e9	concentr	parts per billion	alias	u:parts_per_billion	
 duration-night	duration	nights	not-unit		

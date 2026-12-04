@@ -48,7 +48,7 @@ plurimath rendered number ───────────────┘
 
 ## Audit
 
-1. `mapping/cldr-units.tsv` — the 234-row CLDR disposition (121 expressions, 32 aliases, 35 gaps, 16 reviews, 15 model decisions, 15 not-units).
+1. `mapping/cldr-units.tsv` — the 234-row CLDR disposition (121 expressions, 95 aliases, 3 explicit decisions, 15 not-units); rationale in `mapping/DECISIONS.md`.
 2. `reports/coverage.md` — generated mapping and corpus coverage (per locale: forms, widths, plural categories, quantity forms).
 3. `conformance/manifest.json` — corpus checksum, schema/corpus versions, source pins, vector counts.
 

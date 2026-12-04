@@ -106,7 +106,7 @@ UnitsDB carries lexical names (`value` + `lang`): units en 555 entries / fr 62 /
 
 ## Audit
 
-- Every CLDR id has a disposition in the units domain: 234 rows — 121 expressions, 32 aliases, 35 gaps, 16 reviews, 15 model decisions, 15 not-units (`mapping/cldr-units.tsv`, `reports/coverage.md`).
+- Every CLDR id has a disposition in the units domain: 234 rows — 121 expressions, 95 aliases, 3 explicit decisions, 15 not-units (`mapping/cldr-units.tsv`, `reports/coverage.md`). Alias and decision rationale is recorded in `mapping/DECISIONS.md`.
 - Every unitsdb unit/prefix/quantity has a localization strategy: CLDR-mapped, en/fr/ja from unitsdb, symbol-only, or missing.
 - No duplicate identity with conflicting forms; semantic ambiguities are explicit decisions, never silent.
 
