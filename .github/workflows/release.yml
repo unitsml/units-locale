@@ -1,0 +1,59 @@
+name: release
+
+# A version tag builds every runtime and publishes a GitHub Release with
+# the gem, npm tarball, Python distribution and crate attached. Registry
+# publication is a maintainer action with the registry credentials.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir -p dist
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+      - run: bundle install --jobs 4 --retry 3
+      - run: bundle exec rspec
+      - run: gem build units_locale.gemspec --output dist/units-locale.gem
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: npm install --no-audit --no-fund
+        working-directory: ts
+      - run: npm test
+        working-directory: ts
+      - run: npm pack --pack-destination ../dist
+        working-directory: ts
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 -m pip install build pytest
+      - run: PYTHONPATH=src python3 -m pytest tests -q
+        working-directory: python
+      - run: python3 -m build --outdir ../dist
+        working-directory: python
+
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test
+      - run: cargo package --allow-dirty
+      - run: cp target/package/*.crate dist/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: units-locale
+          path: dist/*
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          generate_release_notes: true

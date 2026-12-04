@@ -1,0 +1,13 @@
+[package]
+name = "units-locale"
+version = "0.1.0"
+edition = "2021"
+description = "Units localization model: localized forms, composition, fallback"
+license = "MIT"
+repository = "https://github.com/unitsml/units-locale"
+include = ["src/**/*.rs", "tests/**/*.rs", "conformance/index.json", "README.md", "LICENSE", "LICENSE-UNICODE"]
+
+[dependencies]
+serde_json = "1"
+
+[workspace]

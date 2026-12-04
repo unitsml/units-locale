@@ -1,0 +1,16 @@
+/.bundle/
+/Gemfile.lock
+/pkg/
+/vendor/
+__pycache__/
+*.pyc
+.pytest_cache/
+/python/build/
+/python/dist/
+*.egg-info/
+/rust/target/
+/rust/Cargo.lock
+/target/
+/Cargo.lock
+/dist/
+

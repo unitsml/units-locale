@@ -3,79 +3,212 @@
   "$id": "https://unitsml.org/schemas/units-locale.schema.json",
   "title": "Units localization model",
   "type": "object",
-  "required": ["schema_version", "corpus_version", "forms", "composition", "locale_chain"],
+  "required": ["schema_version", "corpus_version", "forms", "quantity_forms", "composition", "locale_chain", "vectors"],
   "properties": {
     "schema_version": { "type": "string" },
     "corpus_version": { "type": "string" },
     "forms": { "type": "array", "items": { "$ref": "#/definitions/localizedUnitForm" } },
+    "quantity_forms": { "type": "array", "items": { "$ref": "#/definitions/localizedQuantityForm" } },
     "composition": { "type": "array", "items": { "$ref": "#/definitions/compositionRules" } },
     "locale_chain": {
       "type": "object",
       "additionalProperties": { "type": "array", "items": { "type": "string" } }
-    }
+    },
+    "vectors": { "$ref": "#/definitions/vectors" }
   },
   "definitions": {
     "identity": {
       "type": "object",
       "required": ["unit"],
+      "additionalProperties": false,
       "properties": {
         "unit": { "type": "string", "pattern": "^u:" },
         "prefix": { "type": ["string", "null"], "pattern": "^p:" },
-        "power": { "type": ["number", "string"] }
+        "power": { "type": ["number", "string", "null"] }
+      }
+    },
+    "expression": {
+      "type": "object",
+      "required": ["numerator"],
+      "additionalProperties": false,
+      "properties": {
+        "numerator": { "type": "array", "items": { "$ref": "#/definitions/identity" }, "minItems": 1 },
+        "denominator": { "type": "array", "items": { "$ref": "#/definitions/identity" } }
+      }
+    },
+    "features": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "plural_category": { "enum": ["zero", "one", "two", "few", "many", "other"] },
+        "case": { "type": ["string", "null"] },
+        "gender": { "type": ["string", "null"] },
+        "definiteness": { "type": ["string", "null"] }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["corpus"],
+      "additionalProperties": false,
+      "properties": {
+        "corpus": { "type": "string" },
+        "release": { "type": "string" },
+        "id": { "type": "string" },
+        "pattern": { "type": "string" },
+        "lang": { "type": "string" }
       }
     },
     "localizedUnitForm": {
       "type": "object",
       "required": ["identity", "locale", "width", "status", "source"],
+      "additionalProperties": false,
       "properties": {
         "identity": { "$ref": "#/definitions/identity" },
         "locale": { "type": "string" },
         "width": { "enum": ["long", "short", "narrow"] },
-        "features": {
-          "type": "object",
-          "properties": {
-            "plural_category": { "enum": ["zero", "one", "two", "few", "many", "other"] },
-            "case": { "type": ["string", "null"] },
-            "gender": { "type": ["string", "null"] },
-            "definiteness": { "type": ["string", "null"] }
-          }
-        },
+        "features": { "$ref": "#/definitions/features" },
         "value": { "type": ["string", "null"] },
         "display_name": { "type": ["string", "null"] },
         "status": { "enum": ["verified", "imported", "draft", "missing"] },
-        "source": {
-          "type": "object",
-          "required": ["corpus"],
-          "properties": {
-            "corpus": { "type": "string" },
-            "release": { "type": "string" },
-            "id": { "type": "string" },
-            "pattern": { "type": "string" },
-            "lang": { "type": "string" }
-          }
-        }
+        "source": { "$ref": "#/definitions/source" }
+      },
+      "anyOf": [{ "required": ["value"] }, { "required": ["display_name"] }]
+    },
+    "localizedQuantityForm": {
+      "type": "object",
+      "required": ["quantity", "locale", "width", "status", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "quantity": { "type": "string", "pattern": "^q:" },
+        "locale": { "type": "string" },
+        "width": { "enum": ["long", "short", "narrow"] },
+        "features": { "$ref": "#/definitions/features" },
+        "value": { "type": ["string", "null"] },
+        "display_name": { "type": ["string", "null"] },
+        "status": { "enum": ["verified", "imported", "draft", "missing"] },
+        "source": { "$ref": "#/definitions/source" }
       },
       "anyOf": [{ "required": ["value"] }, { "required": ["display_name"] }]
     },
     "compositionRules": {
       "type": "object",
-      "required": ["locale", "product", "quotient", "power"],
+      "required": ["locale", "product", "quotient", "power", "number_unit_space"],
+      "additionalProperties": false,
       "properties": {
         "locale": { "type": "string" },
         "product": {
           "type": "object",
           "required": ["separator"],
+          "additionalProperties": false,
           "properties": { "separator": { "type": ["string", "null"] } }
         },
         "quotient": {
           "type": "object",
           "required": ["pattern", "order"],
+          "additionalProperties": false,
           "properties": {
             "pattern": { "type": "string" },
             "order": { "enum": ["numerator_first", "denominator_first"] }
           }
         },
-        "power": { "type": "object", "patternProperties": { "^[0-9n]+$": { "type": "string" } } }
+        "power": { "type": "object", "patternProperties": { "^[0-9n]+$": { "type": "string" } } },
+        "number_unit_space": { "type": "string" }
+      }
+    },
+    "vectors": {
+      "type": "object",
+      "required": ["format", "display_name", "quantity_name", "composition", "fallback", "missing"],
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["identity", "number", "plural_category", "locale", "width", "expected"],
+            "properties": {
+              "identity": { "$ref": "#/definitions/identity" },
+              "number": { "type": "string" },
+              "plural_category": { "type": "string" },
+              "locale": { "type": "string" },
+              "width": { "type": "string" },
+              "expected": { "type": "string" }
+            }
+          }
+        },
+        "display_name": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["identity", "locale", "width", "expected"],
+            "properties": {
+              "identity": { "$ref": "#/definitions/identity" },
+              "locale": { "type": "string" },
+              "width": { "type": "string" },
+              "symbol": { "type": "string" },
+              "expected": { "type": "string" }
+            }
+          }
+        },
+        "quantity_name": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["quantity", "locale", "expected"],
+            "properties": {
+              "quantity": { "type": "string" },
+              "locale": { "type": "string" },
+              "width": { "type": "string" },
+              "expected": { "type": "string" }
+            }
+          }
+        },
+        "composition": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["expression", "locale", "width", "expected"],
+            "properties": {
+              "expression": { "$ref": "#/definitions/expression" },
+              "number": { "type": "string" },
+              "locale": { "type": "string" },
+              "width": { "type": "string" },
+              "expected": { "type": "string" }
+            }
+          }
+        },
+        "fallback": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["identity", "locale", "width", "expected"],
+            "properties": {
+              "identity": { "$ref": "#/definitions/identity" },
+              "number": { "type": "string" },
+              "plural_category": { "type": "string" },
+              "locale": { "type": "string" },
+              "width": { "type": "string" },
+              "symbol": { "type": "string" },
+              "expected": { "type": "string" }
+            }
+          }
+        },
+        "missing": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["operation", "locale", "error"],
+            "properties": {
+              "operation": { "enum": ["display_name", "format", "quantity_name", "composition"] },
+              "identity": { "$ref": "#/definitions/identity" },
+              "quantity": { "type": "string" },
+              "number": { "type": "string" },
+              "plural_category": { "type": "string" },
+              "locale": { "type": "string" },
+              "width": { "type": "string" },
+              "error": { "const": "MissingForm" }
+            }
+          }
+        }
       }
     }
   }

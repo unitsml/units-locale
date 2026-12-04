@@ -6,36 +6,96 @@ RSpec.describe UnitsLocale::Formatter do
   subject(:formatter) { described_class.new(corpus) }
 
   let(:corpus) { UnitsLocale::Corpus.load(File.expand_path("../conformance", __dir__)) }
-  let(:kilometer) { UnitsLocale::Identity.new(unit: "u:meter", prefix: "p:kilo") }
-  let(:hour) { UnitsLocale::Identity.new(unit: "u:hour") }
 
-  it "selects the pluralized pattern" do
-    expect(formatter.format(kilometer, number: 2, plural_category: "other", locale: "fr"))
-      .to eq("2 kilomètres")
-    expect(formatter.format(kilometer, number: 21, plural_category: "one", locale: "ru"))
-      .to eq("21 километр")
-    expect(formatter.format(kilometer, number: 5, plural_category: "many", locale: "ru"))
-      .to eq("5 километров")
+  def identity(hash)
+    UnitsLocale::Identity.from_h(hash)
   end
 
-  it "returns the bare display name for a label" do
+  it "replays every format vector" do
+    corpus.vectors.fetch("format").each do |vector|
+      actual = formatter.format(
+        identity(vector["identity"]),
+        number: vector["number"],
+        plural_category: vector["plural_category"],
+        locale: vector["locale"],
+        width: vector["width"]
+      )
+      expect(actual).to eq(vector["expected"]), vector.inspect
+    end
+  end
+
+  it "replays every display-name vector" do
+    corpus.vectors.fetch("display_name").each do |vector|
+      actual = formatter.display_name(
+        identity(vector["identity"]),
+        locale: vector["locale"],
+        width: vector["width"],
+        features: vector["features"] || {},
+        symbol: vector["symbol"]
+      )
+      expect(actual).to eq(vector["expected"]), vector.inspect
+    end
+  end
+
+  it "replays every quantity-name vector" do
+    corpus.vectors.fetch("quantity_name").each do |vector|
+      actual = formatter.quantity_name(
+        vector["quantity"], locale: vector["locale"], width: vector.fetch("width", "long")
+      )
+      expect(actual).to eq(vector["expected"]), vector.inspect
+    end
+  end
+
+  it "replays every composition vector" do
+    corpus.vectors.fetch("composition").each do |vector|
+      actual = formatter.format_expression(
+        UnitsLocale::Expression.from_h(vector["expression"]),
+        number: vector["number"],
+        locale: vector["locale"],
+        width: vector["width"]
+      )
+      expect(actual).to eq(vector["expected"]), vector.inspect
+    end
+  end
+
+  it "replays every fallback vector" do
+    corpus.vectors.fetch("fallback").each do |vector|
+      actual = formatter.format(
+        identity(vector["identity"]),
+        number: vector["number"],
+        plural_category: vector["plural_category"],
+        locale: vector["locale"],
+        width: vector["width"],
+        symbol: vector["symbol"]
+      )
+      expect(actual).to eq(vector["expected"]), vector.inspect
+    end
+  end
+
+  it "raises MissingForm for every missing vector" do
+    corpus.vectors.fetch("missing").each do |vector|
+      call = lambda do
+        case vector["operation"]
+        when "display_name"
+          formatter.display_name(identity(vector["identity"]), locale: vector["locale"],
+                                                             width: vector.fetch("width", "long"))
+        when "format"
+          formatter.format(identity(vector["identity"]), number: vector["number"],
+                                                        plural_category: vector["plural_category"],
+                                                        locale: vector["locale"],
+                                                        width: vector.fetch("width", "long"))
+        when "quantity_name"
+          formatter.quantity_name(vector["quantity"], locale: vector["locale"],
+                                                    width: vector.fetch("width", "long"))
+        end
+      end
+      expect(call).to raise_error(UnitsLocale::MissingForm), vector.inspect
+    end
+  end
+
+  it "matches wildcard features and reports the missing subject" do
+    kilometer = UnitsLocale::Identity.new(unit: "u:meter", prefix: "p:kilo")
     expect(formatter.display_name(kilometer, locale: "en")).to eq("kilometers")
-  end
-
-  it "falls back along the locale chain" do
-    expect(formatter.format(kilometer, number: 2, plural_category: "other", locale: "fr-CA"))
-      .to eq("2 kilomètres")
-  end
-
-  it "composes a quotient from the composition rules" do
-    expression = UnitsLocale::Expression.new(numerator: [kilometer], denominator: [hour])
-    expect(formatter.format_expression(expression, number: 5, locale: "en"))
-      .to eq("5 kilometers per hour")
-    expect(formatter.format_expression(expression, number: 5, locale: "fr"))
-      .to eq("5 kilomètres par heure")
-  end
-
-  it "raises an explicit missing-form error when no form exists" do
     expect { formatter.display_name(UnitsLocale::Identity.new(unit: "u:parsec"), locale: "en") }
       .to raise_error(UnitsLocale::MissingForm, /no localized form for u:parsec/)
   end
