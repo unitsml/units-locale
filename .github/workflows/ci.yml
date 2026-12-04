@@ -6,7 +6,7 @@ on:
   pull_request:
 
 jobs:
-  test:
+  ruby:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -15,3 +15,19 @@ jobs:
           ruby-version: "3.3"
       - run: bundle install --jobs 4 --retry 3
       - run: bundle exec rspec
+      - run: ruby tools/coverage.rb
+      - run: git diff --exit-code reports/coverage.md
+
+  typescript:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ts
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - run: npm run typecheck

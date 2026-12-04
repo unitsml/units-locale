@@ -129,3 +129,7 @@ Symbols come from unitsdb directly. Number symbols and rendering are outside thi
 ## Reference implementation
 
 `lib/units_locale` is the first runtime: `Corpus` loads the frozen conformance data, `Formatter` selects forms, walks the locale chain and composes quotients, and `Identity`/`Expression` carry the UnitsDB/UnitsML identities. The corpus lives in `conformance/`, the schema in `schema/`, and `bundle exec rspec` validates the corpus against the schema and replays the form, composition and fallback vectors.
+
+## Runtimes
+
+The Ruby reference lives in `lib/units_locale`; the TypeScript runtime in `ts/` replays the same corpus (`npm test` in `ts/`). Both select forms, walk the locale chain and compose quotients; the provider contract (`UnitsLocale::Provider`) supplies data only.
