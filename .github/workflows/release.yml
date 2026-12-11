@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write
 
 jobs:
   release:
@@ -57,3 +58,28 @@ jobs:
         with:
           files: dist/*
           generate_release_notes: true
+
+  # Registry publication rides trusted publishing (OIDC from this repo):
+  # register the three publishers once (PyPI pending publisher, RubyGems
+  # trusted publisher, npm trusted publisher — all: unitsml/unitsdb-locale,
+  # workflow release.yml), then flip the repo variable PUBLISH_REGISTRIES
+  # to true; every future tag then publishes without stored credentials.
+  publish:
+    if: vars.PUBLISH_REGISTRIES == 'true'
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - uses: rubygems/configure-trusted-publisher@v1
+      - run: gem push dist/unitsdb-locale.gem
+      - run: npm publish dist/unitsdb-locale-*.tgz --provenance --access public
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist
+          skip-existing: true
