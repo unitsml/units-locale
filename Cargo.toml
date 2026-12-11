@@ -1,10 +1,10 @@
 [package]
-name = "units-locale"
+name = "unitsdb-locale"
 version = "0.1.0"
 edition = "2021"
 description = "Units localization model: localized forms, composition, fallback"
 license = "MIT"
-repository = "https://github.com/unitsml/units-locale"
+repository = "https://github.com/unitsml/unitsdb-locale"
 include = ["src/**/*.rs", "tests/**/*.rs", "conformance/index.json", "README.md", "LICENSE", "LICENSE-UNICODE"]
 
 [dependencies]

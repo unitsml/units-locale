@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-module UnitsLocale
+module UnitsdbLocale
   # The locale-data provider contract. A provider supplies data only:
   # selection and composition belong to the Formatter. Plural categories
   # come from the host's plural engine (the corpus does not carry rules).

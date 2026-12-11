@@ -2,7 +2,7 @@
 
 require "json"
 
-module UnitsLocale
+module UnitsdbLocale
   # The frozen conformance corpus: forms, quantity labels, composition
   # rules, locale chains and the replay vectors.
   class Corpus

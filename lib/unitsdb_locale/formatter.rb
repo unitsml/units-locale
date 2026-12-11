@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-module UnitsLocale
+module UnitsdbLocale
   # Raised when no form exists after the locale chain and symbol fallback
   # are exhausted.
   class MissingForm < StandardError

@@ -2,7 +2,7 @@ use std::collections::HashMap;
 
 use serde_json::Value;
 
-use units_locale::{Corpus, Expression, Formatter, Identity, PluralSource, Provider};
+use unitsdb_locale::{Corpus, Expression, Formatter, Identity, PluralSource, Provider};
 
 fn formatter() -> Formatter {
     Formatter::new(Corpus::bundled())

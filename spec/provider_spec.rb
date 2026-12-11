@@ -2,12 +2,12 @@
 
 require "spec_helper"
 
-RSpec.describe UnitsLocale::Provider do
+RSpec.describe UnitsdbLocale::Provider do
   subject(:provider) { described_class.new(corpus, plural_category: plural) }
 
-  let(:corpus) { UnitsLocale::Corpus.load(File.expand_path("../conformance", __dir__)) }
+  let(:corpus) { UnitsdbLocale::Corpus.load(File.expand_path("../conformance", __dir__)) }
   let(:plural) { ->(number, locale, _type) { "#{locale}:#{number}" } }
-  let(:kilometer) { UnitsLocale::Identity.new(unit: "u:meter", prefix: "p:kilo") }
+  let(:kilometer) { UnitsdbLocale::Identity.new(unit: "u:meter", prefix: "p:kilo") }
 
   it "supplies the locale chain" do
     expect(provider.locale_chain("fr-CA")).to eq(%w[fr-CA fr])

@@ -1,4 +1,4 @@
-# units-locale
+# unitsdb-locale
 
 The units **formatting/localization model** for the UnitsML ecosystem: schema, conformance corpus, provider contract, and four runtimes. It is the units analogue of plurimath's number-formatting model.
 
@@ -14,7 +14,7 @@ unitsdb is a data repository; unitsml parses units and renders symbols/XML. Loca
 | Layer | Owns | Does not own |
 |---|---|---|
 | unitsdb | unit/prefix/quantity/dimension identity; symbols; lexical names (en/fr/ja); conversion | locale grammar, plural rules, locale resolution, the formatting API |
-| units-locale (this repo) | localized form schema; composition rules; fallback policy; provenance/status; conformance corpus | unit identity/symbols/conversions; locale mechanics; number rendering; the CLDR corpus |
+| unitsdb-locale (this repo) | localized form schema; composition rules; fallback policy; provenance/status; conformance corpus | unit identity/symbols/conversions; locale mechanics; number rendering; the CLDR corpus |
 | Provider implementations (any locale-data source) | supply localized forms, plural categories, and the locale chain through the model's provider interface | the model, unit identity, number rendering |
 | Consumers (plurimath, l10n engines) | use the model; plurimath owns number rendering and substitution | the model, unit identity, locale data |
 
@@ -22,7 +22,7 @@ CLDR is a translation corpus absorbed with provenance; its flat unit ids are sou
 
 ## Schema
 
-`schema/units-locale.schema.json` (JSON Schema draft-06, schema version 1.1.0) defines:
+`schema/unitsdb-locale.schema.json` (JSON Schema draft-06, schema version 1.1.0) defines:
 
 ```
 UnitIdentity          = { unit: "u:meter", prefix: "p:kilo" | nil, power: 1 }
@@ -60,7 +60,7 @@ It carries 1,949 unit forms, 10 quantity forms and 1,976 replay vectors from the
 
 ## Runtimes
 
-The Ruby reference lives in `lib/units_locale`; the TypeScript runtime in `ts/`, the Python runtime in `python/`, and the Rust runtime in `src/`. All four replay the same corpus byte-identically:
+The Ruby reference lives in `lib/unitsdb_locale`; the TypeScript runtime in `ts/`, the Python runtime in `python/`, and the Rust runtime in `src/`. All four replay the same corpus byte-identically:
 
 ```bash
 bundle exec rspec                                    # Ruby

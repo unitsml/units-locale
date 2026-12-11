@@ -2,13 +2,13 @@
 
 require "spec_helper"
 
-RSpec.describe UnitsLocale::Formatter do
+RSpec.describe UnitsdbLocale::Formatter do
   subject(:formatter) { described_class.new(corpus) }
 
-  let(:corpus) { UnitsLocale::Corpus.load(File.expand_path("../conformance", __dir__)) }
+  let(:corpus) { UnitsdbLocale::Corpus.load(File.expand_path("../conformance", __dir__)) }
 
   def identity(hash)
-    UnitsLocale::Identity.from_h(hash)
+    UnitsdbLocale::Identity.from_h(hash)
   end
 
   it "replays every format vector" do
@@ -49,7 +49,7 @@ RSpec.describe UnitsLocale::Formatter do
   it "replays every composition vector" do
     corpus.vectors.fetch("composition").each do |vector|
       actual = formatter.format_expression(
-        UnitsLocale::Expression.from_h(vector["expression"]),
+        UnitsdbLocale::Expression.from_h(vector["expression"]),
         number: vector["number"],
         locale: vector["locale"],
         width: vector["width"]
@@ -89,14 +89,14 @@ RSpec.describe UnitsLocale::Formatter do
                                                     width: vector.fetch("width", "long"))
         end
       end
-      expect(call).to raise_error(UnitsLocale::MissingForm), vector.inspect
+      expect(call).to raise_error(UnitsdbLocale::MissingForm), vector.inspect
     end
   end
 
   it "matches wildcard features and reports the missing subject" do
-    kilometer = UnitsLocale::Identity.new(unit: "u:meter", prefix: "p:kilo")
+    kilometer = UnitsdbLocale::Identity.new(unit: "u:meter", prefix: "p:kilo")
     expect(formatter.display_name(kilometer, locale: "en")).to eq("kilometers")
-    expect { formatter.display_name(UnitsLocale::Identity.new(unit: "u:parsec"), locale: "en") }
-      .to raise_error(UnitsLocale::MissingForm, /no localized form for u:parsec/)
+    expect { formatter.display_name(UnitsdbLocale::Identity.new(unit: "u:parsec"), locale: "en") }
+      .to raise_error(UnitsdbLocale::MissingForm, /no localized form for u:parsec/)
   end
 end

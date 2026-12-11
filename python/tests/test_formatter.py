@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from units_locale import Corpus, Expression, Formatter, Identity, MissingForm, Provider
+from unitsdb_locale import Corpus, Expression, Formatter, Identity, MissingForm, Provider
 
 CORPUS = Path(__file__).resolve().parents[2] / "conformance" / "index.json"
 
