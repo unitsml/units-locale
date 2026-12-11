@@ -1,6 +1,6 @@
 [package]
 name = "unitsdb-locale"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 description = "Units localization model: localized forms, composition, fallback"
 license = "MIT"
