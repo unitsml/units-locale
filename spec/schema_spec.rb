@@ -7,8 +7,8 @@ require "json-schema"
 RSpec.describe "the conformance corpus" do
   let(:root) { File.expand_path("..", __dir__) }
 
-  it "validates against the units-locale schema" do
-    schema = JSON.parse(File.read(File.join(root, "schema/units-locale.schema.json")))
+  it "validates against the unitsdb-locale schema" do
+    schema = JSON.parse(File.read(File.join(root, "schema/unitsdb-locale.schema.json")))
     corpus = JSON.parse(File.read(File.join(root, "conformance/index.json")))
     errors = JSON::Validator.fully_validate(schema, corpus, errors_as_objects: true)
     expect(errors).to be_empty

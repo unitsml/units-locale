@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-module UnitsLocale
+module UnitsdbLocale
   # A localized form bound to an identity, locale and width.
   Form = Struct.new(
     :identity, :locale, :width, :features, :value, :display_name, :status, :source,

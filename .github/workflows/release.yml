@@ -22,7 +22,7 @@ jobs:
           ruby-version: "3.3"
       - run: bundle install --jobs 4 --retry 3
       - run: bundle exec rspec
-      - run: gem build units_locale.gemspec --output dist/units-locale.gem
+      - run: gem build unitsdb_locale.gemspec --output dist/unitsdb-locale.gem
 
       - uses: actions/setup-node@v4
         with:
@@ -50,7 +50,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: units-locale
+          name: unitsdb-locale
           path: dist/*
 
       - uses: softprops/action-gh-release@v2

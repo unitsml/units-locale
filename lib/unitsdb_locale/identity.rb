@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-module UnitsLocale
+module UnitsdbLocale
   # A unit reference: a UnitsDB unit, an optional prefix, and a power.
   # Source identifiers (CLDR ids and the like) are provenance, never identity.
   class Identity

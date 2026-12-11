@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-06/schema#",
-  "$id": "https://unitsml.org/schemas/units-locale.schema.json",
+  "$id": "https://unitsml.org/schemas/unitsdb-locale.schema.json",
   "title": "Units localization model",
   "type": "object",
   "required": ["schema_version", "corpus_version", "forms", "quantity_forms", "composition", "locale_chain", "vectors"],
