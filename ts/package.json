@@ -1,17 +1,18 @@
 {
   "name": "unitsdb-locale",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Units localization model: localized forms, composition, fallback",
   "license": "MIT",
   "type": "module",
   "files": [
-    "dist"
+    "dist",
+    "conformance"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "test": "node --experimental-strip-types --import tsx --test test/*.test.ts",
     "typecheck": "tsc --noEmit",
-    "prepare": "npm run build"
+    "prepare": "node embed-corpus.mjs && npm run build"
   },
   "devDependencies": {
     "@types/node": "^22",
@@ -24,6 +25,7 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
-    }
+    },
+    "./conformance": "./conformance/index.json"
   }
 }
